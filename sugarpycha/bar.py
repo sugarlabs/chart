@@ -18,7 +18,6 @@
 from sugarpycha.chart import Chart, uniqueIndices
 from sugarpycha.color import hex2rgb
 from sugarpycha.utils import safe_unicode
-import collections
 
 
 class BarChart(Chart):
@@ -100,7 +99,7 @@ class BarChart(Chart):
                 cx.set_font_size(self.options.yvals.fontSize)
                 cx.set_source_rgb(*hex2rgb(self.options.yvals.fontColor))
 
-                if isinstance(self.options.yvals.renderer, collections.Callable):
+                if callable(self.options.yvals.renderer):
                     label = safe_unicode(self.options.yvals.renderer(bar),
                                          self.options.encoding)
                 else:

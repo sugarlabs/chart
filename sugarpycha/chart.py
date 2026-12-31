@@ -23,7 +23,6 @@ import cairo
 
 from sugarpycha.color import ColorScheme, hex2rgb, DEFAULT_COLOR
 from sugarpycha.utils import safe_unicode
-import collections
 from functools import reduce
 
 
@@ -140,7 +139,7 @@ class Chart(object):
 
         # Remove invalid args before calling the constructor
         kwargs = dict(self.options.colorScheme.args)
-        validArgs = inspect.getargspec(colorSchemeClass.__init__)[0]
+        validArgs = inspect.getfullargspec(colorSchemeClass.__init__)[0]
         kwargs = dict([(k, v)
                       for k, v in list(kwargs.items()) if k in validArgs])
         self.colorScheme = colorSchemeClass(keys, **kwargs)
@@ -360,7 +359,7 @@ class Chart(object):
 
     def _renderTick(self, cx, tick, x, y, x2, y2, rotate, text_position):
         """Aux method for _renderXTick and _renderYTick"""
-        if isinstance(tick, collections.Callable):
+        if callable(tick):
             return
 
         cx.new_path()
