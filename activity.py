@@ -121,8 +121,9 @@ def _extract_value(value):
                 return _eval(node.body)
             elif isinstance(node, ast.BinOp):
                 return binOps[type(node.op)](_eval(node.left), _eval(node.right))
-            elif isinstance(node, ast.Num):
-                return node.n
+            elif (isinstance(node, ast.Constant)
+                    and isinstance(node.value, (int, float))):
+                return node.value
             else:
                 print(node, type(node))
                 raise Exception('Invalid expression.')
@@ -1177,7 +1178,8 @@ class ChartData(Gtk.TreeView):
 
         if is_number:
             decimals = utils.get_decimals(str(float(number)))
-            new_text = locale.format('%.' + decimals + 'f', float(number))
+            new_text = locale.format_string('%.' + decimals + 'f',
+                                            float(number))
             model[path][1] = str(new_text)
 
             self.emit('value-changed', str(path), number)
@@ -1187,7 +1189,8 @@ class ChartData(Gtk.TreeView):
                 number = str(_extract_value(number))
 
                 decimals = utils.get_decimals(str(float(number)))
-                new_text = locale.format('%.' + decimals + 'f', float(number))
+                new_text = locale.format_string('%.' + decimals + 'f',
+                                                float(number))
                 model[path][1] = str(new_text)
 
                 self.emit('value-changed', str(path), number)
